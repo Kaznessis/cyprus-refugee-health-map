@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_89fe7aba06e50585650030ccc31c77fe {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div id="custom-search-box" style="
+        position: fixed;
+        top: 10px;
+        left: 50px;
+        z-index: 9999;
+        background: white;
+        padding: 8px;
+        border: 2px solid #999;
+        border-radius: 4px;
+        font-family: Arial;
+    ">
+        <input
+            id="custom-search-input"
+            type="text"
+            placeholder="Search visible services..."
+            style="width: 220px; padding: 6px;"
+        >
+    </div>
+    
+    
+            <div class="folium-map" id="map_89fe7aba06e50585650030ccc31c77fe" ></div>
+        
+</body>
+<script>
+    
+    
+    window.addEventListener("load", function() {
+
+        var searchItems = [
+        { marker: marker_2e3f51ee705979748894fc10db5bbb81, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'nicosia general hospital strovolos state health services organization public hospital emergency care; inpatient care; survery; oncology; maternity; pediatrics' },
+{ marker: marker_965fd105824019682f159dca0f9cdf54, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'arch makarios iii childrens hospital acropolis state health services organisation public hospital paediatrics and child health' },
+{ marker: marker_6d333068d91621c5e7c21dcd1a3a6336, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'athalassa psychiatric hospital strovolos state health services organisation public hospital psychiatry' },
+{ marker: marker_faae6779c47a57b544495907743a2c23, group: feature_group_ea87c3394bc7005300159566b6446a39, text: 'athalassa psychiatric hospital strovolos state health services organisation public hospital psychiatry' },
+{ marker: marker_88a631886c16d22b9e3fb60fb18a1e38, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'famagusta/paralimni general hospital paralimni state health services organisation public hospital all specialisations' },
+{ marker: marker_4dbb4bc1e72e55c0cf7c1bc04b2c31eb, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'larnaca general hospital larnaca state health services organisation public hospital all specialisations' },
+{ marker: marker_718103e3b235e900c93a29ee8cf2c8bc, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'limassol general hospital kato polemidia state health services organisation public hospital all specialisations' },
+{ marker: marker_46dad7ed9052da7cdcf034f0de136f74, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'paphos general hospital anavargos state health services organisation public hospital all specialisations' },
+{ marker: marker_8f9fccd8df492157fc52600a709de131, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'american medical centre/american heart institute strovolos american medical centre private hospital other - see website' },
+{ marker: marker_3a7f85f1495fb8b8484aa7a7753de212, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'apollonion private hospital strovolos apollonion private hospital private hospital other - see website' },
+{ marker: marker_5cff8368c17eb71a0c0a2f0df56d1dbf, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'aretaeio private hospital strovolos aretaeio private hospital private hospital other - see website' },
+{ marker: marker_212f912376f59dfd86a4b5fc3fda00f3, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'blue cross medical centre paphos blue cross medical centre private hospital other - see website' },
+{ marker: marker_7543f432d2dc1d3d9b94bb7a527b8227, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'elpis medical centre kato paphos elpis medical centre private hospital other - see website' },
+{ marker: marker_316e77a2576cabea502346848c11c37a, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'evangelismos private hospital paphos evangelismos private hospital private hospital other - see website' },
+{ marker: marker_c4311d01dc1748064c3cacc278c015d0, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'hippocrateon private hospital egkomi hippocrateon private hospital private hospital other - see website' },
+{ marker: marker_cfc1003845f554fb0bfd473e940fdf2f, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'iasis private hospital paphos iasis private hospital private hospital other - see website' },
+{ marker: marker_24be1ec3e5aa6e268aa938b640d00dd8, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'lito private hospital paralimni lito private hospital private hospital other - see website' },
+{ marker: marker_52f9307b35e8d3c8ed062e395fcda95f, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'mediterranean hospital of cyprus limassol mediterranean hospital of cyprus private hospital other - see website' },
+{ marker: marker_33dbaf20a37dca0758b08287aa8cebb9, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'napa olympic private hospital agia napa napa olympic private hospital private hospital icu; a&e; general surgery; medical laboratory; x ray; ultrasound; ct scan; endoscopy' },
+{ marker: marker_922ab0e76072f988054b0dded06b62cc, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'nicosia polyclinic nicosia nicosia polyclinic private hospital other - see website' },
+{ marker: marker_ae7a56a186fc4625203e359168b3e2f0, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'polis medical centre polis chrysochous polis medical centre private hospital other - see website' },
+{ marker: marker_6026f5e4ccca0dc5c5301382649a5f89, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'royal artemis private hospital paphos royal artemis private hospital private hospital other - see website' },
+{ marker: marker_c2477ce59ac3ca10c45b6a223f3e4069, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'santa marina polyclinic paralimni santa marina polyclinic private hospital other - see website' },
+{ marker: marker_2da5c449452f8016dfedb6066be6ac72, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'st george hospital paphos st george hospital private hospital other - see website' },
+{ marker: marker_90167a5c1b15b70ab31b28c975d5dac1, group: feature_group_91b1e17354382794155b68905ff07ef1, text: 'st raphael private hospital larnaca st raphael private hospital private hospital other - see website' },
+{ marker: marker_9ff080f06500ff70d8be5474cb740abb, group: feature_group_5c35c549623d8cd026abd39e07cd466f, text: 'kisa migrant and refugee center nicosia kisa (action for equality, support, antiracism) ngo legal aid; social support; healthcare navigation; asylum assistance; anti-discrimination advocacy; interpretation and referrals' },
+{ marker: marker_fb0e4984fe2c6f7e6b5029fdd0985cb8, group: feature_group_5c35c549623d8cd026abd39e07cd466f, text: 'cyprus refugee council nicosia cyprus refugee council ngo legal aid; asylum case support; social support; integration services; employment support; healthcare referrals; interpretation and advocacy' },
+{ marker: marker_4392ec5f8cc3ab4d51f80872193e24a1, group: feature_group_5c35c549623d8cd026abd39e07cd466f, text: 'caritas cyprus nicosia caritas cyprus ngo social support; food assistance; legal aid referrals; healthcare referrals; psychosocial support; integration assistance' },
+{ marker: marker_cf181cfbc83198ea9368d27b08bcb0b0, group: feature_group_ea87c3394bc7005300159566b6446a39, text: 'caritas cyprus nicosia caritas cyprus ngo social support; food assistance; legal aid referrals; healthcare referrals; psychosocial support; integration assistance' },
+{ marker: marker_a217adcf313ee8297221258deb59fa28, group: feature_group_5c35c549623d8cd026abd39e07cd466f, text: 'hope for children nicosia crc policy center ngo social support; food assistance; legal aid referrals; healthcare referrals; psychosocial support; integration assistance' },
+{ marker: marker_530f00bf4e5e7d053f0c22cf3b3ebf42, group: feature_group_ea87c3394bc7005300159566b6446a39, text: 'hope for children nicosia crc policy center ngo social support; food assistance; legal aid referrals; healthcare referrals; psychosocial support; integration assistance' },
+{ marker: marker_17df3b2897b0070e2d9e072fb68ab0f0, group: feature_group_5c35c549623d8cd026abd39e07cd466f, text: 'cyprus red cross society nicosia cyprus red cross society humanitarian ngo food assistance; psychosocial support; basic needs assistance; healthcare referrals; community integration' },
+{ marker: marker_7daa93107a38a1eea1da356f4d3f6685, group: feature_group_ea87c3394bc7005300159566b6446a39, text: 'cyprus red cross society nicosia cyprus red cross society humanitarian ngo food assistance; psychosocial support; basic needs assistance; healthcare referrals; community integration' },
+{ marker: marker_639972af5197018a878e7ffd27f7d254, group: feature_group_5c35c549623d8cd026abd39e07cd466f, text: 'future worlds center egkomi future worlds center refugee support ngo social support; community development; legal referrals; healthcare referrals; peacebuilding and advocacy' },
+{ marker: marker_5f06e49f7a2ec44d507785cc6bad397b, group: feature_group_ac55426c1f3700aeebbd17810912051e, text: 'unhcr cyprus nicosia united nations high commissioner for refugees un agency information and counseling; protection referrals; healthcare referrals; legal information; coordination' },
+{ marker: marker_17d003d408752d6da1c77dcfe1a62882, group: feature_group_67616b85cf0695df4940e63d099f7db0, text: 'asylum service of the republic of cyprus strovolos ministry of interior government office asylum registration; status determination; documentation and protection services' },
+{ marker: marker_5c058c19663ebaf4aafd15f1fbdc3b89, group: feature_group_67616b85cf0695df4940e63d099f7db0, text: 'civil registry and migration department nicosia ministry of interior government office residence permits; civil registration; migration documentation' },
+{ marker: marker_85333f74a99a1af8e9e9e0e5100b3c34, group: feature_group_a0e9b7f33dd0cc07101c40bb11dbf594, text: 'pournara first reception centre kokkinotrimithia republic of cyprus reception center initial accommodation; medical screening; registration; social support' },
+{ marker: marker_77a1d91186f4d5288201a4515f246829, group: feature_group_ea87c3394bc7005300159566b6446a39, text: 'pournara first reception centre kokkinotrimithia republic of cyprus reception center initial accommodation; medical screening; registration; social support' },
+{ marker: marker_1faff87fbbfc61aa5b5faf7fbd035dff, group: feature_group_a0e9b7f33dd0cc07101c40bb11dbf594, text: 'kofinou reception centre kofinou republic of cyprus reception center accommodation; social support; healthcare referrals; case management' },
+{ marker: marker_e17cf9d2f5861837b2d5ef79cf9bfcc3, group: feature_group_ea87c3394bc7005300159566b6446a39, text: 'kofinou reception centre kofinou republic of cyprus reception center accommodation; social support; healthcare referrals; case management' },
+{ marker: marker_eb542c08f51d551b36458cfcd5819297, group: feature_group_5c35c549623d8cd026abd39e07cd466f, text: 'refugee rights association köşklüçiflik refugee rights association refugee support ngo legal aid; asylum support; refugee rights advocacy; social support; healthcare referrals' }
+        ];
+
+        var activeSearchQuery = "";
+
+        function applySearchFilter() {
+            var query = activeSearchQuery.toLowerCase().trim();
+
+            for (var i = 0; i < searchItems.length; i++) {
+                var item = searchItems[i];
+                var textMatches = query === "" || item.text.includes(query);
+
+                if (textMatches) {
+                    if (!item.group.hasLayer(item.marker)) {
+                        item.marker.addTo(item.group);
+                    }
+                } else {
+                    if (item.group.hasLayer(item.marker)) {
+                        item.group.removeLayer(item.marker);
+                    }
+                }
+            }
+        }
+
+        document.getElementById("custom-search-input").addEventListener("keydown", function(event) {
+            if (event.key !== "Enter") {
+                return;
+            }
+
+            activeSearchQuery = this.value;
+            applySearchFilter();
+        });
+
+        map_89fe7aba06e50585650030ccc31c77fe.on("overlayadd", function() {
+            applySearchFilter();
+        });
+
+        map_89fe7aba06e50585650030ccc31c77fe.on("overlayremove", function() {
+            applySearchFilter();
+        });
+
+    });
+    
+    
+            var map_89fe7aba06e50585650030ccc31c77fe = L.map(
+                "map_89fe7aba06e50585650030ccc31c77fe",
+                {
+                    center: [35.0, 33.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_af48cc919ec756c3e6e55cbd708ef125 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_af48cc919ec756c3e6e55cbd708ef125.addTo(map_89fe7aba06e50585650030ccc31c77fe);
+        
+    
+            var feature_group_91b1e17354382794155b68905ff07ef1 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_2e3f51ee705979748894fc10db5bbb81 = L.marker(
+                [35.12701, 33.37655],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_16df5164f1505a544cfa73cf6dce39ca = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ae321cc9df6c950c062b81573cefae5a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_64b052bf4921d552184d64877fa450a0 = $(`<div id="html_64b052bf4921d552184d64877fa450a0" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Nicosia General Hospital</h4>          <b>Category:</b> Public Hospital<br>         <b>Services:</b> Emergency care; inpatient care; survery; oncology; maternity; pediatrics<br><br>          <b>Address:</b><br>         49HG+99Q, Lemesou, Stravolos 2031, Cyprus<br><br>          <b>Languages:</b> nan<br>         <b>Cost:</b> nan<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> Yes<br>         <b>Refugee Specific:</b> nan<br><br>          <b>Phone:</b> 357 22 603000<br>          <a href="https://shso.org.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.12701,33.37655" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_ae321cc9df6c950c062b81573cefae5a.setContent(html_64b052bf4921d552184d64877fa450a0);
+            
+        
+
+        marker_2e3f51ee705979748894fc10db5bbb81.bindPopup(popup_ae321cc9df6c950c062b81573cefae5a)
+        ;
+
+        
+    
+    
+            marker_2e3f51ee705979748894fc10db5bbb81.bindTooltip(
+                `<div>
+                     Nicosia General Hospital - Strovolos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2e3f51ee705979748894fc10db5bbb81.setIcon(icon_16df5164f1505a544cfa73cf6dce39ca);
+            
+    
+            var marker_965fd105824019682f159dca0f9cdf54 = L.marker(
+                [35.15262, 33.35814],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_e5e0681b9eaf8fc767b2deef96404f28 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_271d6c16e3c0240954118258a1ba4a18 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_57457754c71beb98e23415926a257a5c = $(`<div id="html_57457754c71beb98e23415926a257a5c" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Arch Makarios III Childrens Hospital</h4>          <b>Category:</b> Public Hospital<br>         <b>Services:</b> Paediatrics and child health<br><br>          <b>Address:</b><br>         6 Korytsas Street<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Public Co-pay<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> Yes<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 22405000<br>          <a href="https://shso.org.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.15262,33.35814" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_271d6c16e3c0240954118258a1ba4a18.setContent(html_57457754c71beb98e23415926a257a5c);
+            
+        
+
+        marker_965fd105824019682f159dca0f9cdf54.bindPopup(popup_271d6c16e3c0240954118258a1ba4a18)
+        ;
+
+        
+    
+    
+            marker_965fd105824019682f159dca0f9cdf54.bindTooltip(
+                `<div>
+                     Arch Makarios III Childrens Hospital - Acropolis
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_965fd105824019682f159dca0f9cdf54.setIcon(icon_e5e0681b9eaf8fc767b2deef96404f28);
+            
+    
+            var marker_6d333068d91621c5e7c21dcd1a3a6336 = L.marker(
+                [35.12916, 33.37563],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_4da2840f819d1278f8fc16963040d16b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5421f3e4432afccd7430f9e64f3e1a4b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e34824fa9f4ec8596bb45bbdd9bc98a8 = $(`<div id="html_e34824fa9f4ec8596bb45bbdd9bc98a8" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Athalassa Psychiatric Hospital</h4>          <b>Category:</b> Public Hospital<br>         <b>Services:</b> Psychiatry<br><br>          <b>Address:</b><br>         49HG+P65, Strovolos 2031, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Public Co-pay<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> Yes<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 22402100<br>          <a href="https://shso.org.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.12916,33.37563" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_5421f3e4432afccd7430f9e64f3e1a4b.setContent(html_e34824fa9f4ec8596bb45bbdd9bc98a8);
+            
+        
+
+        marker_6d333068d91621c5e7c21dcd1a3a6336.bindPopup(popup_5421f3e4432afccd7430f9e64f3e1a4b)
+        ;
+
+        
+    
+    
+            marker_6d333068d91621c5e7c21dcd1a3a6336.bindTooltip(
+                `<div>
+                     Athalassa Psychiatric Hospital - Strovolos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6d333068d91621c5e7c21dcd1a3a6336.setIcon(icon_4da2840f819d1278f8fc16963040d16b);
+            
+    
+            var marker_88a631886c16d22b9e3fb60fb18a1e38 = L.marker(
+                [35.06282079, 33.97220165],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_30c81938b463bcb72a510a15e103181c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_267144b62293d03e0ad80088af72d083 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4b0fdb1851c149ad88054de080766de2 = $(`<div id="html_4b0fdb1851c149ad88054de080766de2" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Famagusta/Paralimni General Hospital</h4>          <b>Category:</b> Public Hospital<br>         <b>Services:</b> All specialisations<br><br>          <b>Address:</b><br>         Ippokratous, Paralimni 5284, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Public Co-pay<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> Yes<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 23200000<br>          <a href="https://shso.org.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.06282079,33.97220165" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_267144b62293d03e0ad80088af72d083.setContent(html_4b0fdb1851c149ad88054de080766de2);
+            
+        
+
+        marker_88a631886c16d22b9e3fb60fb18a1e38.bindPopup(popup_267144b62293d03e0ad80088af72d083)
+        ;
+
+        
+    
+    
+            marker_88a631886c16d22b9e3fb60fb18a1e38.bindTooltip(
+                `<div>
+                     Famagusta/Paralimni General Hospital - Paralimni
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_88a631886c16d22b9e3fb60fb18a1e38.setIcon(icon_30c81938b463bcb72a510a15e103181c);
+            
+    
+            var marker_4dbb4bc1e72e55c0cf7c1bc04b2c31eb = L.marker(
+                [34.92116067, 33.60503407],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_3c566cf5d41da567a4f826d7f213a67c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c709cae2086ee616cd28ec2468d2eab9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a991889f4489026f414cdf657e349e75 = $(`<div id="html_a991889f4489026f414cdf657e349e75" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Larnaca General Hospital</h4>          <b>Category:</b> Public Hospital<br>         <b>Services:</b> All specialisations<br><br>          <b>Address:</b><br>         Inomenon Polition Amerikis 6301, Larnaca 6043, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Public Co-pay<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> Yes<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 24800500<br>          <a href="https://shso.org.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=34.92116067,33.60503407" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_c709cae2086ee616cd28ec2468d2eab9.setContent(html_a991889f4489026f414cdf657e349e75);
+            
+        
+
+        marker_4dbb4bc1e72e55c0cf7c1bc04b2c31eb.bindPopup(popup_c709cae2086ee616cd28ec2468d2eab9)
+        ;
+
+        
+    
+    
+            marker_4dbb4bc1e72e55c0cf7c1bc04b2c31eb.bindTooltip(
+                `<div>
+                     Larnaca General Hospital - Larnaca
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4dbb4bc1e72e55c0cf7c1bc04b2c31eb.setIcon(icon_3c566cf5d41da567a4f826d7f213a67c);
+            
+    
+            var marker_718103e3b235e900c93a29ee8cf2c8bc = L.marker(
+                [34.70638999, 32.98348789],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_c931d06724c296a0c487420dc89a7111 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_be2bae9604afffd78597f6702693bc80 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_71b410875fc8064cf4a006c50c83c9b3 = $(`<div id="html_71b410875fc8064cf4a006c50c83c9b3" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Limassol General Hospital</h4>          <b>Category:</b> Public Hospital<br>         <b>Services:</b> All specialisations<br><br>          <b>Address:</b><br>         Nikaias 1, Kato Polemidia 4131, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Public Co-pay<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> Yes<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 25801100<br>          <a href="https://shso.org.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=34.70638999,32.98348789" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_be2bae9604afffd78597f6702693bc80.setContent(html_71b410875fc8064cf4a006c50c83c9b3);
+            
+        
+
+        marker_718103e3b235e900c93a29ee8cf2c8bc.bindPopup(popup_be2bae9604afffd78597f6702693bc80)
+        ;
+
+        
+    
+    
+            marker_718103e3b235e900c93a29ee8cf2c8bc.bindTooltip(
+                `<div>
+                     Limassol General Hospital - Kato Polemidia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_718103e3b235e900c93a29ee8cf2c8bc.setIcon(icon_c931d06724c296a0c487420dc89a7111);
+            
+    
+            var marker_46dad7ed9052da7cdcf034f0de136f74 = L.marker(
+                [34.78865491, 32.44564922],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_9a59737fa90ba8d4fdf7d099148f206a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_00874aac3a3ff51ffc5762627cbb7f8f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_789210c493e00c5a3c4bc319ae4e1454 = $(`<div id="html_789210c493e00c5a3c4bc319ae4e1454" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Paphos General Hospital</h4>          <b>Category:</b> Public Hospital<br>         <b>Services:</b> All specialisations<br><br>          <b>Address:</b><br>         QCQW+PH, Achepans, Paphos 8026, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Public Co-pay<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> Yes<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 26803100<br>          <a href="https://shso.org.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=34.78865491,32.44564922" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_00874aac3a3ff51ffc5762627cbb7f8f.setContent(html_789210c493e00c5a3c4bc319ae4e1454);
+            
+        
+
+        marker_46dad7ed9052da7cdcf034f0de136f74.bindPopup(popup_00874aac3a3ff51ffc5762627cbb7f8f)
+        ;
+
+        
+    
+    
+            marker_46dad7ed9052da7cdcf034f0de136f74.bindTooltip(
+                `<div>
+                     Paphos General Hospital - Anavargos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_46dad7ed9052da7cdcf034f0de136f74.setIcon(icon_9a59737fa90ba8d4fdf7d099148f206a);
+            
+    
+            var marker_8f9fccd8df492157fc52600a709de131 = L.marker(
+                [35.12136069, 33.34164706],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_c566fc3365da84c9101b9efbb45957d0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a149335276a1c8b6497aa103d313eb5c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_804f5fe4f2e71b966dee0f57a54baa70 = $(`<div id="html_804f5fe4f2e71b966dee0f57a54baa70" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>American Medical Centre/American Heart Institute</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         B22 215, Strovolos 2047, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> Yes<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 22476777<br>          <a href="https://www.amc.com.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.12136069,33.34164706" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_a149335276a1c8b6497aa103d313eb5c.setContent(html_804f5fe4f2e71b966dee0f57a54baa70);
+            
+        
+
+        marker_8f9fccd8df492157fc52600a709de131.bindPopup(popup_a149335276a1c8b6497aa103d313eb5c)
+        ;
+
+        
+    
+    
+            marker_8f9fccd8df492157fc52600a709de131.bindTooltip(
+                `<div>
+                     American Medical Centre/American Heart Institute - Strovolos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8f9fccd8df492157fc52600a709de131.setIcon(icon_c566fc3365da84c9101b9efbb45957d0);
+            
+    
+            var marker_3a7f85f1495fb8b8484aa7a7753de212 = L.marker(
+                [35.14820738, 33.32076073],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_22bbd916a0d03f44b3f765677157125a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4bf1db66cbfa233bbd8a20513cdf5b5d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d2d37af88ba4bfc76bc6e3be1b95530c = $(`<div id="html_d2d37af88ba4bfc76bc6e3be1b95530c" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Apollonion Private Hospital</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         Lefkotheou 20, Strovolos 2054, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> Yes<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 22469000<br>          <a href="https://www.apollonion.com.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.14820738,33.32076073" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_4bf1db66cbfa233bbd8a20513cdf5b5d.setContent(html_d2d37af88ba4bfc76bc6e3be1b95530c);
+            
+        
+
+        marker_3a7f85f1495fb8b8484aa7a7753de212.bindPopup(popup_4bf1db66cbfa233bbd8a20513cdf5b5d)
+        ;
+
+        
+    
+    
+            marker_3a7f85f1495fb8b8484aa7a7753de212.bindTooltip(
+                `<div>
+                     Apollonion Private Hospital - Strovolos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3a7f85f1495fb8b8484aa7a7753de212.setIcon(icon_22bbd916a0d03f44b3f765677157125a);
+            
+    
+            var marker_5cff8368c17eb71a0c0a2f0df56d1dbf = L.marker(
+                [35.13945444, 33.36397451],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_0ead7d35f1f37558cc49dec8dbd582d5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cef4ab26cac7654c6d6faa9ae43117ca = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6159c04877eb52d0c66f909c704b4481 = $(`<div id="html_6159c04877eb52d0c66f909c704b4481" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Aretaeio Private Hospital</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         55-57, Andrea Avraamidi st, Strovolos 2024, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> Yes<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 22200300<br>          <a href="https://www.aretaeio.com" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.13945444,33.36397451" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_cef4ab26cac7654c6d6faa9ae43117ca.setContent(html_6159c04877eb52d0c66f909c704b4481);
+            
+        
+
+        marker_5cff8368c17eb71a0c0a2f0df56d1dbf.bindPopup(popup_cef4ab26cac7654c6d6faa9ae43117ca)
+        ;
+
+        
+    
+    
+            marker_5cff8368c17eb71a0c0a2f0df56d1dbf.bindTooltip(
+                `<div>
+                     Aretaeio Private Hospital - Strovolos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5cff8368c17eb71a0c0a2f0df56d1dbf.setIcon(icon_0ead7d35f1f37558cc49dec8dbd582d5);
+            
+    
+            var marker_212f912376f59dfd86a4b5fc3fda00f3 = L.marker(
+                [34.77639244, 32.44255071],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_7fb2d23ed74beb584dd1f38a9db7496f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_31cff826b7f604f9a0145dc3913eb265 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_92d4c527cc9e2ac2bfa260c25bf4e752 = $(`<div id="html_92d4c527cc9e2ac2bfa260c25bf4e752" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Blue Cross Medical Centre</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         QCGV+H2P, Propyleon, Paphos 8062, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> nan<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 26221111<br>          <a href="https://www.bluecross.com.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=34.77639244,32.44255071" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_31cff826b7f604f9a0145dc3913eb265.setContent(html_92d4c527cc9e2ac2bfa260c25bf4e752);
+            
+        
+
+        marker_212f912376f59dfd86a4b5fc3fda00f3.bindPopup(popup_31cff826b7f604f9a0145dc3913eb265)
+        ;
+
+        
+    
+    
+            marker_212f912376f59dfd86a4b5fc3fda00f3.bindTooltip(
+                `<div>
+                     Blue Cross Medical Centre - Paphos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_212f912376f59dfd86a4b5fc3fda00f3.setIcon(icon_7fb2d23ed74beb584dd1f38a9db7496f);
+            
+    
+            var marker_7543f432d2dc1d3d9b94bb7a527b8227 = L.marker(
+                [34.76262, 32.41771],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_27487c9a3bf203032c93a1568423046a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_304f9cb8a48996a15c0e5c54b3dbfd71 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_379ec03bd53fecb42580b6c0d77009bb = $(`<div id="html_379ec03bd53fecb42580b6c0d77009bb" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Elpis Medical Centre</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         Agapinoros 68, Paphos 8049, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> nan<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 26953000<br>          <a href="https://www.elpismedicalcentre.com" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=34.76262,32.41771" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_304f9cb8a48996a15c0e5c54b3dbfd71.setContent(html_379ec03bd53fecb42580b6c0d77009bb);
+            
+        
+
+        marker_7543f432d2dc1d3d9b94bb7a527b8227.bindPopup(popup_304f9cb8a48996a15c0e5c54b3dbfd71)
+        ;
+
+        
+    
+    
+            marker_7543f432d2dc1d3d9b94bb7a527b8227.bindTooltip(
+                `<div>
+                     Elpis Medical Centre - Kato Paphos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7543f432d2dc1d3d9b94bb7a527b8227.setIcon(icon_27487c9a3bf203032c93a1568423046a);
+            
+    
+            var marker_316e77a2576cabea502346848c11c37a = L.marker(
+                [34.78644, 32.43791],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_46d8b067b9dcf8042b2844c9dcdb1fb2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_80f55d411e77021879a6c93f7ab75cde = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8065c78a5cce568cbf933a94c5ce3963 = $(`<div id="html_8065c78a5cce568cbf933a94c5ce3963" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Evangelismos Private Hospital</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         Vasileos Constantinou XIII 87, Paphos 8021, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> nan<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 26848000<br>          <a href="https://www.evangelismos.com.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=34.78644,32.43791" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_80f55d411e77021879a6c93f7ab75cde.setContent(html_8065c78a5cce568cbf933a94c5ce3963);
+            
+        
+
+        marker_316e77a2576cabea502346848c11c37a.bindPopup(popup_80f55d411e77021879a6c93f7ab75cde)
+        ;
+
+        
+    
+    
+            marker_316e77a2576cabea502346848c11c37a.bindTooltip(
+                `<div>
+                     Evangelismos Private Hospital - Paphos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_316e77a2576cabea502346848c11c37a.setIcon(icon_46d8b067b9dcf8042b2844c9dcdb1fb2);
+            
+    
+            var marker_c4311d01dc1748064c3cacc278c015d0 = L.marker(
+                [35.16564, 33.32953],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_a2aa4526606691da97529b126676afb9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e61fac229881c37de9f5a679dcae0971 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_34eeb4516ec3b8ed40f2d3c531106b7b = $(`<div id="html_34eeb4516ec3b8ed40f2d3c531106b7b" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Hippocrateon Private Hospital</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         Psaron 3, Egkomi 2408, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> nan<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 22502000<br>          <a href="https://www.hippocrateon.com" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.16564,33.32953" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_e61fac229881c37de9f5a679dcae0971.setContent(html_34eeb4516ec3b8ed40f2d3c531106b7b);
+            
+        
+
+        marker_c4311d01dc1748064c3cacc278c015d0.bindPopup(popup_e61fac229881c37de9f5a679dcae0971)
+        ;
+
+        
+    
+    
+            marker_c4311d01dc1748064c3cacc278c015d0.bindTooltip(
+                `<div>
+                     Hippocrateon Private Hospital - Egkomi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c4311d01dc1748064c3cacc278c015d0.setIcon(icon_a2aa4526606691da97529b126676afb9);
+            
+    
+            var marker_cfc1003845f554fb0bfd473e940fdf2f = L.marker(
+                [34.76277, 32.4384],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_e64540f879a6722a90f559e4e0c6c1d1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cdbac21e76fcae0babe19404a2e3f75d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_db2d6c8baeb446945ea2277159231f27 = $(`<div id="html_db2d6c8baeb446945ea2277159231f27" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Iasis Private Hospital</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         Voriou Ipirou, 8, Paphos 8069, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> nan<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 26848484<br>          <a href="https://www.iasishospital.com" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=34.76277,32.4384" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_cdbac21e76fcae0babe19404a2e3f75d.setContent(html_db2d6c8baeb446945ea2277159231f27);
+            
+        
+
+        marker_cfc1003845f554fb0bfd473e940fdf2f.bindPopup(popup_cdbac21e76fcae0babe19404a2e3f75d)
+        ;
+
+        
+    
+    
+            marker_cfc1003845f554fb0bfd473e940fdf2f.bindTooltip(
+                `<div>
+                     Iasis Private Hospital - Paphos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cfc1003845f554fb0bfd473e940fdf2f.setIcon(icon_e64540f879a6722a90f559e4e0c6c1d1);
+            
+    
+            var marker_24be1ec3e5aa6e268aa938b640d00dd8 = L.marker(
+                [35.03381, 33.97728],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_44c292e7505176a0e286f914344117ec = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dffa9092c8f74f541c02d1fbab5dafeb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_39e0cd7825de83387a6c61292136e179 = $(`<div id="html_39e0cd7825de83387a6c61292136e179" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Lito Private Hospital</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         Avenue, Soteras Ave 8, Paralimni 5312, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> nan<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 23811111<br>          <a href="nan" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.03381,33.97728" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_dffa9092c8f74f541c02d1fbab5dafeb.setContent(html_39e0cd7825de83387a6c61292136e179);
+            
+        
+
+        marker_24be1ec3e5aa6e268aa938b640d00dd8.bindPopup(popup_dffa9092c8f74f541c02d1fbab5dafeb)
+        ;
+
+        
+    
+    
+            marker_24be1ec3e5aa6e268aa938b640d00dd8.bindTooltip(
+                `<div>
+                     Lito Private Hospital - Paralimni
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_24be1ec3e5aa6e268aa938b640d00dd8.setIcon(icon_44c292e7505176a0e286f914344117ec);
+            
+    
+            var marker_52f9307b35e8d3c8ed062e395fcda95f = L.marker(
+                [34.7051, 33.02788],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_5493d07c607eab530296d99d053c6d96 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9f01de72ec9d3a382d253497c717f926 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_79e649287b62df47cc4f37710489ca6e = $(`<div id="html_79e649287b62df47cc4f37710489ca6e" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Mediterranean Hospital of Cyprus</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         9,TK Limasol CY, Στύγος 3117, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> nan<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 25200000<br>          <a href="https://www.medihospital.com.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=34.7051,33.02788" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_9f01de72ec9d3a382d253497c717f926.setContent(html_79e649287b62df47cc4f37710489ca6e);
+            
+        
+
+        marker_52f9307b35e8d3c8ed062e395fcda95f.bindPopup(popup_9f01de72ec9d3a382d253497c717f926)
+        ;
+
+        
+    
+    
+            marker_52f9307b35e8d3c8ed062e395fcda95f.bindTooltip(
+                `<div>
+                     Mediterranean Hospital of Cyprus - Limassol
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_52f9307b35e8d3c8ed062e395fcda95f.setIcon(icon_5493d07c607eab530296d99d053c6d96);
+            
+    
+            var marker_33dbaf20a37dca0758b08287aa8cebb9 = L.marker(
+                [34.99037, 33.97864],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_64d24b63ea592ec11d14c582f5da0622 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_faee663912f33e43fe318c244ff14ed1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6261904233bb20e095d983970189d2bb = $(`<div id="html_6261904233bb20e095d983970189d2bb" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Napa Olympic Private Hospital</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> ICU; A&E; General Surgery; Medical Laboratory; X Ray; Ultrasound; CT Scan; Endoscopy<br><br>          <b>Address:</b><br>         Havares Street 24, Ayia Napa 5330, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> nan<br>          <b>Emergency:</b> Yes<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 23723222<br>          <a href="nan" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=34.99037,33.97864" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_faee663912f33e43fe318c244ff14ed1.setContent(html_6261904233bb20e095d983970189d2bb);
+            
+        
+
+        marker_33dbaf20a37dca0758b08287aa8cebb9.bindPopup(popup_faee663912f33e43fe318c244ff14ed1)
+        ;
+
+        
+    
+    
+            marker_33dbaf20a37dca0758b08287aa8cebb9.bindTooltip(
+                `<div>
+                     Napa Olympic Private Hospital - Agia Napa
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_33dbaf20a37dca0758b08287aa8cebb9.setIcon(icon_64d24b63ea592ec11d14c582f5da0622);
+            
+    
+            var marker_922ab0e76072f988054b0dded06b62cc = L.marker(
+                [35.16905, 33.34436],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_152e7918d61fa8d0983f42aba9cd2330 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b754feebb2dacf57f79c0ada49eb877d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bd353309aa283e710c8a57590dab7f01 = $(`<div id="html_bd353309aa283e710c8a57590dab7f01" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Nicosia Polyclinic</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         1101, Achaion 22, Nicosia, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> nan<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 22780780<br>          <a href="http://nicosiapolyclinic.com/" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.16905,33.34436" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_b754feebb2dacf57f79c0ada49eb877d.setContent(html_bd353309aa283e710c8a57590dab7f01);
+            
+        
+
+        marker_922ab0e76072f988054b0dded06b62cc.bindPopup(popup_b754feebb2dacf57f79c0ada49eb877d)
+        ;
+
+        
+    
+    
+            marker_922ab0e76072f988054b0dded06b62cc.bindTooltip(
+                `<div>
+                     Nicosia Polyclinic - Nicosia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_922ab0e76072f988054b0dded06b62cc.setIcon(icon_152e7918d61fa8d0983f42aba9cd2330);
+            
+    
+            var marker_ae7a56a186fc4625203e359168b3e2f0 = L.marker(
+                [35.03166, 32.42377],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_db237f7389d599cdd2ac9f5c37a9fe41 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f28bc6f3081274818a978b24fddda4b7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c60be54543ca291d6c6aa48ed44bd38b = $(`<div id="html_c60be54543ca291d6c6aa48ed44bd38b" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Polis Medical Centre</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         Efesou 13, Polis Chrysochous 8820, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> nan<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 26323100<br>          <a href="nan" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.03166,32.42377" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_f28bc6f3081274818a978b24fddda4b7.setContent(html_c60be54543ca291d6c6aa48ed44bd38b);
+            
+        
+
+        marker_ae7a56a186fc4625203e359168b3e2f0.bindPopup(popup_f28bc6f3081274818a978b24fddda4b7)
+        ;
+
+        
+    
+    
+            marker_ae7a56a186fc4625203e359168b3e2f0.bindTooltip(
+                `<div>
+                     Polis Medical Centre - Polis Chrysochous
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ae7a56a186fc4625203e359168b3e2f0.setIcon(icon_db237f7389d599cdd2ac9f5c37a9fe41);
+            
+    
+            var marker_6026f5e4ccca0dc5c5301382649a5f89 = L.marker(
+                [34.76696, 32.44291],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_67b4cc9d544f17f0fcda96a4984aa5e4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_549daacabd23fc6f72b36079c93a1f74 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_463c9c502c613bf5b015e300e865c08e = $(`<div id="html_463c9c502c613bf5b015e300e865c08e" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Royal Artemis Private Hospital</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         QC8V+Q6J, Paulou Krinaiou, Paphos 8035, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> nan<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 26961600<br>          <a href="nan" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=34.76696,32.44291" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_549daacabd23fc6f72b36079c93a1f74.setContent(html_463c9c502c613bf5b015e300e865c08e);
+            
+        
+
+        marker_6026f5e4ccca0dc5c5301382649a5f89.bindPopup(popup_549daacabd23fc6f72b36079c93a1f74)
+        ;
+
+        
+    
+    
+            marker_6026f5e4ccca0dc5c5301382649a5f89.bindTooltip(
+                `<div>
+                     Royal Artemis Private Hospital - Paphos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6026f5e4ccca0dc5c5301382649a5f89.setIcon(icon_67b4cc9d544f17f0fcda96a4984aa5e4);
+            
+    
+            var marker_c2477ce59ac3ca10c45b6a223f3e4069 = L.marker(
+                [35.05431, 33.97317],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_b53fbd9b5d9117bc86718764c850a5cb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2c7f73793ab5fd3a3a6cde5f5ecb6aa0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e0b5e23241b5aadb8f98238f892ce351 = $(`<div id="html_e0b5e23241b5aadb8f98238f892ce351" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Santa Marina Polyclinic</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         Taki Sofocleous 5, Paralimni 5284, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> nan<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 23811999<br>          <a href="nan" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.05431,33.97317" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_2c7f73793ab5fd3a3a6cde5f5ecb6aa0.setContent(html_e0b5e23241b5aadb8f98238f892ce351);
+            
+        
+
+        marker_c2477ce59ac3ca10c45b6a223f3e4069.bindPopup(popup_2c7f73793ab5fd3a3a6cde5f5ecb6aa0)
+        ;
+
+        
+    
+    
+            marker_c2477ce59ac3ca10c45b6a223f3e4069.bindTooltip(
+                `<div>
+                     Santa Marina Polyclinic - Paralimni
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c2477ce59ac3ca10c45b6a223f3e4069.setIcon(icon_b53fbd9b5d9117bc86718764c850a5cb);
+            
+    
+            var marker_2da5c449452f8016dfedb6066be6ac72 = L.marker(
+                [34.78069, 32.43043],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_12f356eeaf378a199851ddf398f066a8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b9a38c933c1cbd3f4afe4983f8e99634 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ae0ecf50b56d880f474984d7afb7a734 = $(`<div id="html_ae0ecf50b56d880f474984d7afb7a734" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>St George Hospital</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         29, Eleftheriou Venizelou, Paphos, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> Business Hours<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 26947000<br>          <a href="nan" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=34.78069,32.43043" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_b9a38c933c1cbd3f4afe4983f8e99634.setContent(html_ae0ecf50b56d880f474984d7afb7a734);
+            
+        
+
+        marker_2da5c449452f8016dfedb6066be6ac72.bindPopup(popup_b9a38c933c1cbd3f4afe4983f8e99634)
+        ;
+
+        
+    
+    
+            marker_2da5c449452f8016dfedb6066be6ac72.bindTooltip(
+                `<div>
+                     St George Hospital - Paphos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2da5c449452f8016dfedb6066be6ac72.setIcon(icon_12f356eeaf378a199851ddf398f066a8);
+            
+    
+            var marker_90167a5c1b15b70ab31b28c975d5dac1 = L.marker(
+                [34.92447, 33.61677],
+                {
+}
+            ).addTo(feature_group_91b1e17354382794155b68905ff07ef1);
+        
+    
+            var icon_bce8cc3c7fdd9cca7bcbf06e6dd28947 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5cea89fac9dd4404b5eb59380a4a8831 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f2fd43063161419ad344150d8e49abcb = $(`<div id="html_f2fd43063161419ad344150d8e49abcb" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>St Raphael Private Hospital</h4>          <b>Category:</b> Private Hospital<br>         <b>Services:</b> Other - see website<br><br>          <b>Address:</b><br>         Stratigou Timagia, Larnaca 6045, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Private<br>         <b>Hours:</b> nan<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 24840840<br>          <a href="nan" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=34.92447,33.61677" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_5cea89fac9dd4404b5eb59380a4a8831.setContent(html_f2fd43063161419ad344150d8e49abcb);
+            
+        
+
+        marker_90167a5c1b15b70ab31b28c975d5dac1.bindPopup(popup_5cea89fac9dd4404b5eb59380a4a8831)
+        ;
+
+        
+    
+    
+            marker_90167a5c1b15b70ab31b28c975d5dac1.bindTooltip(
+                `<div>
+                     St Raphael Private Hospital - Larnaca
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_90167a5c1b15b70ab31b28c975d5dac1.setIcon(icon_bce8cc3c7fdd9cca7bcbf06e6dd28947);
+            
+    
+            feature_group_91b1e17354382794155b68905ff07ef1.addTo(map_89fe7aba06e50585650030ccc31c77fe);
+        
+    
+            var feature_group_5c35c549623d8cd026abd39e07cd466f = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_9ff080f06500ff70d8be5474cb740abb = L.marker(
+                [35.17075, 33.36327],
+                {
+}
+            ).addTo(feature_group_5c35c549623d8cd026abd39e07cd466f);
+        
+    
+            var icon_1af5878f50b1bc4d56985ad98702c877 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c8501c8ef243b844b0b4572a2c8e9863 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_410c8c7fc6261d9f02cd9673e27f60fc = $(`<div id="html_410c8c7fc6261d9f02cd9673e27f60fc" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>KISA Migrant and Refugee Center</h4>          <b>Category:</b> NGO<br>         <b>Services:</b> Legal aid; social support; healthcare navigation; asylum assistance; anti-discrimination advocacy; interpretation and referrals<br><br>          <b>Address:</b><br>         Aristidou 2, Nicosia 1015, Cyprus<br><br>          <b>Languages:</b> Greek; English; Arabic (varies by staff and interpreters)<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> Business Hours<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> +357 22 878181<br>          <a href="https://kisa.org.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.17075,33.36327" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_c8501c8ef243b844b0b4572a2c8e9863.setContent(html_410c8c7fc6261d9f02cd9673e27f60fc);
+            
+        
+
+        marker_9ff080f06500ff70d8be5474cb740abb.bindPopup(popup_c8501c8ef243b844b0b4572a2c8e9863)
+        ;
+
+        
+    
+    
+            marker_9ff080f06500ff70d8be5474cb740abb.bindTooltip(
+                `<div>
+                     KISA Migrant and Refugee Center - Nicosia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9ff080f06500ff70d8be5474cb740abb.setIcon(icon_1af5878f50b1bc4d56985ad98702c877);
+            
+    
+            var marker_fb0e4984fe2c6f7e6b5029fdd0985cb8 = L.marker(
+                [35.16701, 33.36333],
+                {
+}
+            ).addTo(feature_group_5c35c549623d8cd026abd39e07cd466f);
+        
+    
+            var icon_842d31a607401e3beebfe6bca492b864 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7cb6a8ae9351c5bde834ba050231f530 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6754077def5a204cfb9dc9fcde32761e = $(`<div id="html_6754077def5a204cfb9dc9fcde32761e" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Cyprus Refugee Council</h4>          <b>Category:</b> NGO<br>         <b>Services:</b> Legal aid; asylum case support; social support; integration services; employment support; healthcare referrals; interpretation and advocacy<br><br>          <b>Address:</b><br>         Stasandrou 9, Nicosia 1060, Cyprus<br><br>          <b>Languages:</b> Greek; English; Arabic (varies by staff and interpreters)<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> Business Hours<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> 35722205959<br>          <a href="https://cyrefugeecouncil.org" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.16701,33.36333" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_7cb6a8ae9351c5bde834ba050231f530.setContent(html_6754077def5a204cfb9dc9fcde32761e);
+            
+        
+
+        marker_fb0e4984fe2c6f7e6b5029fdd0985cb8.bindPopup(popup_7cb6a8ae9351c5bde834ba050231f530)
+        ;
+
+        
+    
+    
+            marker_fb0e4984fe2c6f7e6b5029fdd0985cb8.bindTooltip(
+                `<div>
+                     Cyprus Refugee Council - Nicosia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fb0e4984fe2c6f7e6b5029fdd0985cb8.setIcon(icon_842d31a607401e3beebfe6bca492b864);
+            
+    
+            var marker_4392ec5f8cc3ab4d51f80872193e24a1 = L.marker(
+                [35.17431, 33.35738],
+                {
+}
+            ).addTo(feature_group_5c35c549623d8cd026abd39e07cd466f);
+        
+    
+            var icon_8df5ec2f701ef5ab3bb8dd64f4331ac7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cee6f2d97f7c693dad648d79496d566d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_276e0ae52c55243a1cefa39cbc176d2e = $(`<div id="html_276e0ae52c55243a1cefa39cbc176d2e" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Caritas Cyprus</h4>          <b>Category:</b> NGO<br>         <b>Services:</b> Social support; food assistance; legal aid referrals; healthcare referrals; psychosocial support; integration assistance<br><br>          <b>Address:</b><br>         Paphos Gate, Nicosia 1010<br><br>          <b>Languages:</b> English; Greek; Arabic (varies by staff and volunteers)<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> Business Hours<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> 35722662606<br>          <a href="https://caritas.eu/caritas-cyprus/" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.17431,33.35738" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_cee6f2d97f7c693dad648d79496d566d.setContent(html_276e0ae52c55243a1cefa39cbc176d2e);
+            
+        
+
+        marker_4392ec5f8cc3ab4d51f80872193e24a1.bindPopup(popup_cee6f2d97f7c693dad648d79496d566d)
+        ;
+
+        
+    
+    
+            marker_4392ec5f8cc3ab4d51f80872193e24a1.bindTooltip(
+                `<div>
+                     Caritas Cyprus - Nicosia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4392ec5f8cc3ab4d51f80872193e24a1.setIcon(icon_8df5ec2f701ef5ab3bb8dd64f4331ac7);
+            
+    
+            var marker_a217adcf313ee8297221258deb59fa28 = L.marker(
+                [35.16379, 33.35348],
+                {
+}
+            ).addTo(feature_group_5c35c549623d8cd026abd39e07cd466f);
+        
+    
+            var icon_6910003626edf7ec44be00e4fc5cfdda = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7ac41db2f342bb7adf3190c1190166b6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fae31b41290db084b4bb047c496bdd69 = $(`<div id="html_fae31b41290db084b4bb047c496bdd69" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Hope for Children</h4>          <b>Category:</b> NGO<br>         <b>Services:</b> Social support; food assistance; legal aid referrals; healthcare referrals; psychosocial support; integration assistance<br><br>          <b>Address:</b><br>         COSMOS TOWER, Georgiou Griva Digeni 46, Nicosia 1080, Cyprus<br><br>          <b>Languages:</b> English; Greek<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> Business Hours<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> 35722103234<br>          <a href="https://uncrcpc.org.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.16379,33.35348" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_7ac41db2f342bb7adf3190c1190166b6.setContent(html_fae31b41290db084b4bb047c496bdd69);
+            
+        
+
+        marker_a217adcf313ee8297221258deb59fa28.bindPopup(popup_7ac41db2f342bb7adf3190c1190166b6)
+        ;
+
+        
+    
+    
+            marker_a217adcf313ee8297221258deb59fa28.bindTooltip(
+                `<div>
+                     Hope for Children - Nicosia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a217adcf313ee8297221258deb59fa28.setIcon(icon_6910003626edf7ec44be00e4fc5cfdda);
+            
+    
+            var marker_17df3b2897b0070e2d9e072fb68ab0f0 = L.marker(
+                [35.15997, 33.34705],
+                {
+}
+            ).addTo(feature_group_5c35c549623d8cd026abd39e07cd466f);
+        
+    
+            var icon_23f0274d55acb605fcd037edbcbc3a99 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8cf51414114c8a3373482b52a613894e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_444cd42e43bca624df66712f978e761c = $(`<div id="html_444cd42e43bca624df66712f978e761c" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Cyprus Red Cross Society</h4>          <b>Category:</b> Humanitarian NGO<br>         <b>Services:</b> Food assistance; psychosocial support; basic needs assistance; healthcare referrals; community integration<br><br>          <b>Address:</b><br>         585W+XRV, Kypriakou Erythrou Stavrou, Strovolos 2063, Cyprus<br><br>          <b>Languages:</b> Greek; English; additional languages may be available through interpreters<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> Business Hours<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> nan<br>          <a href="https://www.redcross.org.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.15997,33.34705" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_8cf51414114c8a3373482b52a613894e.setContent(html_444cd42e43bca624df66712f978e761c);
+            
+        
+
+        marker_17df3b2897b0070e2d9e072fb68ab0f0.bindPopup(popup_8cf51414114c8a3373482b52a613894e)
+        ;
+
+        
+    
+    
+            marker_17df3b2897b0070e2d9e072fb68ab0f0.bindTooltip(
+                `<div>
+                     Cyprus Red Cross Society - Nicosia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_17df3b2897b0070e2d9e072fb68ab0f0.setIcon(icon_23f0274d55acb605fcd037edbcbc3a99);
+            
+    
+            var marker_639972af5197018a878e7ffd27f7d254 = L.marker(
+                [35.17111, 33.33672],
+                {
+}
+            ).addTo(feature_group_5c35c549623d8cd026abd39e07cd466f);
+        
+    
+            var icon_de32f026e8cb1b2b7420e4d07611a048 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4908956136783786b1ebbda08c17d2ec = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_be82ab147a2614cbbd004d87e6ee9e7e = $(`<div id="html_be82ab147a2614cbbd004d87e6ee9e7e" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Future Worlds Center</h4>          <b>Category:</b> Refugee Support NGO<br>         <b>Services:</b> Social support; community development; legal referrals; healthcare referrals; peacebuilding and advocacy<br><br>          <b>Address:</b><br>         B18 36, Egkomi 2360, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> Business Hours<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> nan<br>          <a href="https://www.futureworldscenter.org" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.17111,33.33672" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_4908956136783786b1ebbda08c17d2ec.setContent(html_be82ab147a2614cbbd004d87e6ee9e7e);
+            
+        
+
+        marker_639972af5197018a878e7ffd27f7d254.bindPopup(popup_4908956136783786b1ebbda08c17d2ec)
+        ;
+
+        
+    
+    
+            marker_639972af5197018a878e7ffd27f7d254.bindTooltip(
+                `<div>
+                     Future Worlds Center - Egkomi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_639972af5197018a878e7ffd27f7d254.setIcon(icon_de32f026e8cb1b2b7420e4d07611a048);
+            
+    
+            var marker_eb542c08f51d551b36458cfcd5819297 = L.marker(
+                [35.18212, 33.35045],
+                {
+}
+            ).addTo(feature_group_5c35c549623d8cd026abd39e07cd466f);
+        
+    
+            var icon_14d229fcbc925adfed864697fb979265 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4d59fc9d60648e2f8d600c3df5f83091 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_39038d3f0784cad5b0ad60f0fd573e35 = $(`<div id="html_39038d3f0784cad5b0ad60f0fd573e35" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Refugee Rights Association</h4>          <b>Category:</b> Refugee Support NGO<br>         <b>Services:</b> Legal aid; asylum support; refugee rights advocacy; social support; healthcare referrals<br><br>          <b>Address:</b><br>         14 Ferruh Cambaz Street<br><br>          <b>Languages:</b> https://refugeerightsassociation.org<br>         <b>Cost:</b> Variable<br>         <b>Hours:</b> Variable<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> English; Turkish; Greek (verify additional languages)<br><br>          <b>Phone:</b> +90 392 228 49 10<br>          <a href="https://refugeerightsassociation.org" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.18212,33.35045" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_4d59fc9d60648e2f8d600c3df5f83091.setContent(html_39038d3f0784cad5b0ad60f0fd573e35);
+            
+        
+
+        marker_eb542c08f51d551b36458cfcd5819297.bindPopup(popup_4d59fc9d60648e2f8d600c3df5f83091)
+        ;
+
+        
+    
+    
+            marker_eb542c08f51d551b36458cfcd5819297.bindTooltip(
+                `<div>
+                     Refugee Rights Association - Köşklüçiflik
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_eb542c08f51d551b36458cfcd5819297.setIcon(icon_14d229fcbc925adfed864697fb979265);
+            
+    
+            feature_group_5c35c549623d8cd026abd39e07cd466f.addTo(map_89fe7aba06e50585650030ccc31c77fe);
+        
+    
+            var feature_group_ea87c3394bc7005300159566b6446a39 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_faae6779c47a57b544495907743a2c23 = L.marker(
+                [35.12916, 33.37563],
+                {
+}
+            ).addTo(feature_group_ea87c3394bc7005300159566b6446a39);
+        
+    
+            var icon_cf6193f69d6263b51a913878dfc45432 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2290f2753a0a4aeea5f737b4270dfaac = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ace60115b09ef479cffd1e0d18b945da = $(`<div id="html_ace60115b09ef479cffd1e0d18b945da" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Athalassa Psychiatric Hospital</h4>          <b>Category:</b> Public Hospital<br>         <b>Services:</b> Psychiatry<br><br>          <b>Address:</b><br>         49HG+P65, Strovolos 2031, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Public Co-pay<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> Yes<br>         <b>Refugee Specific:</b> No<br><br>          <b>Phone:</b> +357 22402100<br>          <a href="https://shso.org.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.12916,33.37563" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_2290f2753a0a4aeea5f737b4270dfaac.setContent(html_ace60115b09ef479cffd1e0d18b945da);
+            
+        
+
+        marker_faae6779c47a57b544495907743a2c23.bindPopup(popup_2290f2753a0a4aeea5f737b4270dfaac)
+        ;
+
+        
+    
+    
+            marker_faae6779c47a57b544495907743a2c23.bindTooltip(
+                `<div>
+                     Athalassa Psychiatric Hospital - Strovolos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_faae6779c47a57b544495907743a2c23.setIcon(icon_cf6193f69d6263b51a913878dfc45432);
+            
+    
+            var marker_cf181cfbc83198ea9368d27b08bcb0b0 = L.marker(
+                [35.17431, 33.35738],
+                {
+}
+            ).addTo(feature_group_ea87c3394bc7005300159566b6446a39);
+        
+    
+            var icon_5be0c7078731ba6618ca2d79ab7f5470 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_879301d82711261a842a20d3c38e5422 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e416811fd43ddd32521bdefa83a0dc8d = $(`<div id="html_e416811fd43ddd32521bdefa83a0dc8d" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Caritas Cyprus</h4>          <b>Category:</b> NGO<br>         <b>Services:</b> Social support; food assistance; legal aid referrals; healthcare referrals; psychosocial support; integration assistance<br><br>          <b>Address:</b><br>         Paphos Gate, Nicosia 1010<br><br>          <b>Languages:</b> English; Greek; Arabic (varies by staff and volunteers)<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> Business Hours<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> 35722662606<br>          <a href="https://caritas.eu/caritas-cyprus/" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.17431,33.35738" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_879301d82711261a842a20d3c38e5422.setContent(html_e416811fd43ddd32521bdefa83a0dc8d);
+            
+        
+
+        marker_cf181cfbc83198ea9368d27b08bcb0b0.bindPopup(popup_879301d82711261a842a20d3c38e5422)
+        ;
+
+        
+    
+    
+            marker_cf181cfbc83198ea9368d27b08bcb0b0.bindTooltip(
+                `<div>
+                     Caritas Cyprus - Nicosia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cf181cfbc83198ea9368d27b08bcb0b0.setIcon(icon_5be0c7078731ba6618ca2d79ab7f5470);
+            
+    
+            var marker_530f00bf4e5e7d053f0c22cf3b3ebf42 = L.marker(
+                [35.16379, 33.35348],
+                {
+}
+            ).addTo(feature_group_ea87c3394bc7005300159566b6446a39);
+        
+    
+            var icon_c53aee2f904a9d3f000ae036459b2cbe = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_afa574e5dc1680f6ae79726338fb3f10 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ced3e5705bf3038e678d00e3688a8c9d = $(`<div id="html_ced3e5705bf3038e678d00e3688a8c9d" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Hope for Children</h4>          <b>Category:</b> NGO<br>         <b>Services:</b> Social support; food assistance; legal aid referrals; healthcare referrals; psychosocial support; integration assistance<br><br>          <b>Address:</b><br>         COSMOS TOWER, Georgiou Griva Digeni 46, Nicosia 1080, Cyprus<br><br>          <b>Languages:</b> English; Greek<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> Business Hours<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> 35722103234<br>          <a href="https://uncrcpc.org.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.16379,33.35348" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_afa574e5dc1680f6ae79726338fb3f10.setContent(html_ced3e5705bf3038e678d00e3688a8c9d);
+            
+        
+
+        marker_530f00bf4e5e7d053f0c22cf3b3ebf42.bindPopup(popup_afa574e5dc1680f6ae79726338fb3f10)
+        ;
+
+        
+    
+    
+            marker_530f00bf4e5e7d053f0c22cf3b3ebf42.bindTooltip(
+                `<div>
+                     Hope for Children - Nicosia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_530f00bf4e5e7d053f0c22cf3b3ebf42.setIcon(icon_c53aee2f904a9d3f000ae036459b2cbe);
+            
+    
+            var marker_7daa93107a38a1eea1da356f4d3f6685 = L.marker(
+                [35.15997, 33.34705],
+                {
+}
+            ).addTo(feature_group_ea87c3394bc7005300159566b6446a39);
+        
+    
+            var icon_393eb341218f94e8c65bc48cad99778b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_57f1b6f1d47f0e75789f01930a276f73 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_68dd22854a58e653fba9a04c25be4d8e = $(`<div id="html_68dd22854a58e653fba9a04c25be4d8e" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Cyprus Red Cross Society</h4>          <b>Category:</b> Humanitarian NGO<br>         <b>Services:</b> Food assistance; psychosocial support; basic needs assistance; healthcare referrals; community integration<br><br>          <b>Address:</b><br>         585W+XRV, Kypriakou Erythrou Stavrou, Strovolos 2063, Cyprus<br><br>          <b>Languages:</b> Greek; English; additional languages may be available through interpreters<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> Business Hours<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> nan<br>          <a href="https://www.redcross.org.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.15997,33.34705" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_57f1b6f1d47f0e75789f01930a276f73.setContent(html_68dd22854a58e653fba9a04c25be4d8e);
+            
+        
+
+        marker_7daa93107a38a1eea1da356f4d3f6685.bindPopup(popup_57f1b6f1d47f0e75789f01930a276f73)
+        ;
+
+        
+    
+    
+            marker_7daa93107a38a1eea1da356f4d3f6685.bindTooltip(
+                `<div>
+                     Cyprus Red Cross Society - Nicosia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7daa93107a38a1eea1da356f4d3f6685.setIcon(icon_393eb341218f94e8c65bc48cad99778b);
+            
+    
+            var marker_77a1d91186f4d5288201a4515f246829 = L.marker(
+                [35.15781, 33.22864],
+                {
+}
+            ).addTo(feature_group_ea87c3394bc7005300159566b6446a39);
+        
+    
+            var icon_63ae84405da11c95f3272ec581c8b929 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e0332401b668787a7b7d837a46dc5370 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_36822f1ccee301639b29516340cc3c84 = $(`<div id="html_36822f1ccee301639b29516340cc3c84" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Pournara First Reception Centre</h4>          <b>Category:</b> Reception Center<br>         <b>Services:</b> Initial accommodation; medical screening; registration; social support<br><br>          <b>Address:</b><br>         565H+4FV, Kokkinotrimithia 2660, Cyprus<br><br>          <b>Languages:</b> Greek; English; interpretation services<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> Yes<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> (+357) 22-315449<br>          <a href="https://www.moi.gov.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.15781,33.22864" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_e0332401b668787a7b7d837a46dc5370.setContent(html_36822f1ccee301639b29516340cc3c84);
+            
+        
+
+        marker_77a1d91186f4d5288201a4515f246829.bindPopup(popup_e0332401b668787a7b7d837a46dc5370)
+        ;
+
+        
+    
+    
+            marker_77a1d91186f4d5288201a4515f246829.bindTooltip(
+                `<div>
+                     Pournara First Reception Centre - Kokkinotrimithia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_77a1d91186f4d5288201a4515f246829.setIcon(icon_63ae84405da11c95f3272ec581c8b929);
+            
+    
+            var marker_e17cf9d2f5861837b2d5ef79cf9bfcc3 = L.marker(
+                [34.84362, 33.41522],
+                {
+}
+            ).addTo(feature_group_ea87c3394bc7005300159566b6446a39);
+        
+    
+            var icon_5014fa1c677d9831277aa960b3fca9e4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bc07d7722f466f3f2f786b67d6108cb4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a728086dcc98616e82fef51734ed31a3 = $(`<div id="html_a728086dcc98616e82fef51734ed31a3" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Kofinou Reception Centre</h4>          <b>Category:</b> Reception Center<br>         <b>Services:</b> Accommodation; social support; healthcare referrals; case management<br><br>          <b>Address:</b><br>         RCV8+C4W, Kofinou 7735, Cyprus<br><br>          <b>Languages:</b> Greek; English; interpretation services<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> (+357) 24323480<br>          <a href="https://www.moi.gov.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=34.84362,33.41522" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_bc07d7722f466f3f2f786b67d6108cb4.setContent(html_a728086dcc98616e82fef51734ed31a3);
+            
+        
+
+        marker_e17cf9d2f5861837b2d5ef79cf9bfcc3.bindPopup(popup_bc07d7722f466f3f2f786b67d6108cb4)
+        ;
+
+        
+    
+    
+            marker_e17cf9d2f5861837b2d5ef79cf9bfcc3.bindTooltip(
+                `<div>
+                     Kofinou Reception Centre - Kofinou
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e17cf9d2f5861837b2d5ef79cf9bfcc3.setIcon(icon_5014fa1c677d9831277aa960b3fca9e4);
+            
+    
+            feature_group_ea87c3394bc7005300159566b6446a39.addTo(map_89fe7aba06e50585650030ccc31c77fe);
+        
+    
+            var feature_group_67616b85cf0695df4940e63d099f7db0 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_17d003d408752d6da1c77dcfe1a62882 = L.marker(
+                [35.16115, 33.36811],
+                {
+}
+            ).addTo(feature_group_67616b85cf0695df4940e63d099f7db0);
+        
+    
+            var icon_9a63d93f88ad74c5266ccc0af2e4ed29 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e439e46aace7dcf31093b2163f82bcd8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_969e0623b9413cf2c557ad9260957235 = $(`<div id="html_969e0623b9413cf2c557ad9260957235" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Asylum Service of the Republic of Cyprus</h4>          <b>Category:</b> Government Office<br>         <b>Services:</b> Asylum registration; status determination; documentation and protection services<br><br>          <b>Address:</b><br>         Λεωφ. Αρχιεπισκόπου Μακαρίου Γ' 70, Nicosia 1077, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> Business Hours<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> 35722445245<br>          <a href="https://www.moi.gov.cy/asylum" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.16115,33.36811" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_e439e46aace7dcf31093b2163f82bcd8.setContent(html_969e0623b9413cf2c557ad9260957235);
+            
+        
+
+        marker_17d003d408752d6da1c77dcfe1a62882.bindPopup(popup_e439e46aace7dcf31093b2163f82bcd8)
+        ;
+
+        
+    
+    
+            marker_17d003d408752d6da1c77dcfe1a62882.bindTooltip(
+                `<div>
+                     Asylum Service of the Republic of Cyprus - Strovolos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_17d003d408752d6da1c77dcfe1a62882.setIcon(icon_9a63d93f88ad74c5266ccc0af2e4ed29);
+            
+    
+            var marker_5c058c19663ebaf4aafd15f1fbdc3b89 = L.marker(
+                [35.16045, 33.37104],
+                {
+}
+            ).addTo(feature_group_67616b85cf0695df4940e63d099f7db0);
+        
+    
+            var icon_ddc43313aa3446298f9898a5b5b31d4c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_beb8527f48f7ed7476a826e6f44dcc7f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_166917c648d484b5fc63d16d097bd4d5 = $(`<div id="html_166917c648d484b5fc63d16d097bd4d5" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Civil Registry and Migration Department</h4>          <b>Category:</b> Government Office<br>         <b>Services:</b> Residence permits; civil registration; migration documentation<br><br>          <b>Address:</b><br>         Λεωφ. Αρχιεπισκόπου Μακαρίου Γ' 90, Nicosia 1077, Cyprus<br><br>          <b>Languages:</b> Greek; English<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> Business Hours<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> 35722308808<br>          <a href="https://www.moi.gov.cy/crmd" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.16045,33.37104" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_beb8527f48f7ed7476a826e6f44dcc7f.setContent(html_166917c648d484b5fc63d16d097bd4d5);
+            
+        
+
+        marker_5c058c19663ebaf4aafd15f1fbdc3b89.bindPopup(popup_beb8527f48f7ed7476a826e6f44dcc7f)
+        ;
+
+        
+    
+    
+            marker_5c058c19663ebaf4aafd15f1fbdc3b89.bindTooltip(
+                `<div>
+                     Civil Registry and Migration Department - Nicosia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5c058c19663ebaf4aafd15f1fbdc3b89.setIcon(icon_ddc43313aa3446298f9898a5b5b31d4c);
+            
+    
+            feature_group_67616b85cf0695df4940e63d099f7db0.addTo(map_89fe7aba06e50585650030ccc31c77fe);
+        
+    
+            var feature_group_a0e9b7f33dd0cc07101c40bb11dbf594 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_85333f74a99a1af8e9e9e0e5100b3c34 = L.marker(
+                [35.15781, 33.22864],
+                {
+}
+            ).addTo(feature_group_a0e9b7f33dd0cc07101c40bb11dbf594);
+        
+    
+            var icon_37885c052de3f7a91a1c41b83b0de95e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ffd06af386c8c8b01cf5210429b4ef98 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_542a66219864ae324b392b919042095e = $(`<div id="html_542a66219864ae324b392b919042095e" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Pournara First Reception Centre</h4>          <b>Category:</b> Reception Center<br>         <b>Services:</b> Initial accommodation; medical screening; registration; social support<br><br>          <b>Address:</b><br>         565H+4FV, Kokkinotrimithia 2660, Cyprus<br><br>          <b>Languages:</b> Greek; English; interpretation services<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> Yes<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> (+357) 22-315449<br>          <a href="https://www.moi.gov.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.15781,33.22864" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_ffd06af386c8c8b01cf5210429b4ef98.setContent(html_542a66219864ae324b392b919042095e);
+            
+        
+
+        marker_85333f74a99a1af8e9e9e0e5100b3c34.bindPopup(popup_ffd06af386c8c8b01cf5210429b4ef98)
+        ;
+
+        
+    
+    
+            marker_85333f74a99a1af8e9e9e0e5100b3c34.bindTooltip(
+                `<div>
+                     Pournara First Reception Centre - Kokkinotrimithia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_85333f74a99a1af8e9e9e0e5100b3c34.setIcon(icon_37885c052de3f7a91a1c41b83b0de95e);
+            
+    
+            var marker_1faff87fbbfc61aa5b5faf7fbd035dff = L.marker(
+                [34.84362, 33.41522],
+                {
+}
+            ).addTo(feature_group_a0e9b7f33dd0cc07101c40bb11dbf594);
+        
+    
+            var icon_f560fbb574f4e8f077d1d650d67d3b44 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2f5db7f8710d788fa6ae48a436ace59a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6ed612d1c63832f01f93ee48edef8109 = $(`<div id="html_6ed612d1c63832f01f93ee48edef8109" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>Kofinou Reception Centre</h4>          <b>Category:</b> Reception Center<br>         <b>Services:</b> Accommodation; social support; healthcare referrals; case management<br><br>          <b>Address:</b><br>         RCV8+C4W, Kofinou 7735, Cyprus<br><br>          <b>Languages:</b> Greek; English; interpretation services<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> 24/7<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> (+357) 24323480<br>          <a href="https://www.moi.gov.cy" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=34.84362,33.41522" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_2f5db7f8710d788fa6ae48a436ace59a.setContent(html_6ed612d1c63832f01f93ee48edef8109);
+            
+        
+
+        marker_1faff87fbbfc61aa5b5faf7fbd035dff.bindPopup(popup_2f5db7f8710d788fa6ae48a436ace59a)
+        ;
+
+        
+    
+    
+            marker_1faff87fbbfc61aa5b5faf7fbd035dff.bindTooltip(
+                `<div>
+                     Kofinou Reception Centre - Kofinou
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1faff87fbbfc61aa5b5faf7fbd035dff.setIcon(icon_f560fbb574f4e8f077d1d650d67d3b44);
+            
+    
+            feature_group_a0e9b7f33dd0cc07101c40bb11dbf594.addTo(map_89fe7aba06e50585650030ccc31c77fe);
+        
+    
+            var feature_group_ac55426c1f3700aeebbd17810912051e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_5f06e49f7a2ec44d507785cc6bad397b = L.marker(
+                [35.15642, 33.29634],
+                {
+}
+            ).addTo(feature_group_ac55426c1f3700aeebbd17810912051e);
+        
+    
+            var icon_6113c8fbac50fd140aa9ca610c4cd047 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a7bc08656ce7ddfc811404693cf3af8d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_be252c4d5e77d505652e88c5d1f6a9bb = $(`<div id="html_be252c4d5e77d505652e88c5d1f6a9bb" style="width: 100.0%; height: 100.0%;">         <div style="width:250px; font-family:Arial;">          <h4>UNHCR Cyprus</h4>          <b>Category:</b> UN Agency<br>         <b>Services:</b> Information and counseling; protection referrals; healthcare referrals; legal information; coordination<br><br>          <b>Address:</b><br>         United Nations Protected Area, Nicosia 2417<br><br>          <b>Languages:</b> Greek; English; Arabic and other languages through interpreters<br>         <b>Cost:</b> Free<br>         <b>Hours:</b> Business Hours<br>          <b>Emergency:</b> No<br>         <b>Refugee Specific:</b> Yes<br><br>          <b>Phone:</b> nan<br>          <a href="https://www.unhcr.org/cyprus" target="_blank">         Visit Website         </a>          <br><br>          <a href="https://www.google.com/maps/search/?api=1&query=35.15642,33.29634" target="_blank">         Get Directions         </a>          </div>         </div>`)[0];
+                popup_a7bc08656ce7ddfc811404693cf3af8d.setContent(html_be252c4d5e77d505652e88c5d1f6a9bb);
+            
+        
+
+        marker_5f06e49f7a2ec44d507785cc6bad397b.bindPopup(popup_a7bc08656ce7ddfc811404693cf3af8d)
+        ;
+
+        
+    
+    
+            marker_5f06e49f7a2ec44d507785cc6bad397b.bindTooltip(
+                `<div>
+                     UNHCR Cyprus - Nicosia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5f06e49f7a2ec44d507785cc6bad397b.setIcon(icon_6113c8fbac50fd140aa9ca610c4cd047);
+            
+    
+            feature_group_ac55426c1f3700aeebbd17810912051e.addTo(map_89fe7aba06e50585650030ccc31c77fe);
+        
+    
+            var layer_control_0cebf2a5f28dfe727f090b327037e27f_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_af48cc919ec756c3e6e55cbd708ef125,
+                },
+                overlays :  {
+                    "Hospitals" : feature_group_91b1e17354382794155b68905ff07ef1,
+                    "NGOs" : feature_group_5c35c549623d8cd026abd39e07cd466f,
+                    "Mental Health" : feature_group_ea87c3394bc7005300159566b6446a39,
+                    "Government Services" : feature_group_67616b85cf0695df4940e63d099f7db0,
+                    "Reception Centers" : feature_group_a0e9b7f33dd0cc07101c40bb11dbf594,
+                    "Other Services" : feature_group_ac55426c1f3700aeebbd17810912051e,
+                },
+            };
+            let layer_control_0cebf2a5f28dfe727f090b327037e27f = L.control.layers(
+                layer_control_0cebf2a5f28dfe727f090b327037e27f_layers.base_layers,
+                layer_control_0cebf2a5f28dfe727f090b327037e27f_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_89fe7aba06e50585650030ccc31c77fe);
+
+        
+</script>
+</html>
