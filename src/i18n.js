@@ -1,8 +1,8 @@
 // Keeps interface text in one place for future translations.
 export const messages = {
   en: {
-    title: "Cyprus Refugee Health Access Map",
-    intro: "Find healthcare and health-support services for refugees, asylum seekers, migrants, and the people helping them across Cyprus.",
+    title: "Gephyra Health",
+    intro: "Bridging people to healthcare and support across Cyprus.",
     searchLabel: "Search services",
     searchPlaceholder: "Try “mental health”, “Arabic”, or “Nicosia”",
     category: "Service category",
